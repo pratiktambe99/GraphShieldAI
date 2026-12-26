@@ -17,7 +17,8 @@ prevention**.
 | 1 | Synthetic data generator integration | **complete** (100k rows, seed 42, reproducible; 30/30 data-quality checks — see [report](docs/data_quality/data_quality_report.md)) |
 | 2 | Exploratory analysis & graph schema | **complete** (typed schema contract, 0 integrity violations; EDA report + scenario subgraphs — see [analysis](docs/analysis/)) |
 | 3 | Temporal graph construction | **complete** (PyG `HeteroData`, point-in-time snapshots, leakage + determinism tests; GPU-ready CUDA torch) |
-| 4–8 | Features, models, investigation, app | pending |
+| 4 | Feature engineering | **complete** (31-feature point-in-time matrix, train-only encoders, leakage-audit + truncation-invariance tests; see [feature dictionary](docs/features/feature_dictionary.md)) |
+| 5–8 | Models, investigation, app | pending |
 | 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
 
 Full roadmap and engineering rules: [`GRAPHSHIELD_PROJECT_CONTEXT.md`](GRAPHSHIELD_PROJECT_CONTEXT.md).
@@ -49,6 +50,9 @@ python scripts\run_eda.py --dataset data\generated
 
 # 7. Build the temporal graph artifacts (Phase 3)
 python scripts\build_graph.py --dataset data\generated --config configs\dev.json
+
+# 8. Build the point-in-time feature matrices + feature dictionary (Phase 4)
+python scripts\build_features.py --dataset data\generated --output artifacts
 ```
 
 ## Engineering standards
