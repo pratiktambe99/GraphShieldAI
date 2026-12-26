@@ -122,6 +122,66 @@ def render_svg(nodes: set[tuple[str, str]], edges: list[tuple[str, str, str, str
     return "\n".join(lines)
 
 
+def render_explorer_html(svg_paths: list[Path], output_path: Path) -> Path:
+    """Bundle rendered SVGs into a single self-contained interactive HTML page.
+
+    No external dependencies or network access: the page inlines each SVG and
+    switches between fraud scenarios with plain JavaScript, so it opens from
+    disk in any browser and is safe to commit.
+    """
+    if not svg_paths:
+        raise ValueError("no subgraph SVGs to bundle")
+    tabs: list[str] = []
+    panels: list[str] = []
+    for i, path in enumerate(svg_paths):
+        scenario = path.stem.removeprefix("subgraph_")
+        svg = path.read_text(encoding="utf-8").strip()
+        active = " active" if i == 0 else ""
+        tabs.append(f'<button class="tab{active}" onclick="show({i})">{scenario}</button>')
+        panels.append(f'<div class="panel{active}" id="panel-{i}">{svg}</div>')
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GraphShield AI — fraud subgraph explorer</title>
+<style>
+  body {{ font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }}
+  header {{ padding: 16px 24px; background: #1b2a41; color: #fff; }}
+  header h1 {{ margin: 0; font-size: 20px; }}
+  header p {{ margin: 4px 0 0; font-size: 13px; color: #c9d6e3; }}
+  nav {{ padding: 12px 24px; background: #fff; border-bottom: 1px solid #ddd; }}
+  .tab {{ margin-right: 8px; padding: 6px 14px; border: 1px solid #bbb; border-radius: 16px;
+         background: #eee; cursor: pointer; font-size: 13px; }}
+  .tab.active {{ background: #1b2a41; color: #fff; border-color: #1b2a41; }}
+  .panel {{ display: none; padding: 16px 24px; }}
+  .panel.active {{ display: block; }}
+  .panel svg {{ max-width: 100%; height: auto; background: #fdfdfd;
+               border: 1px solid #ddd; border-radius: 6px; }}
+</style>
+</head>
+<body>
+<header>
+  <h1>GraphShield AI — fraud subgraph explorer</h1>
+  <p>One-hop neighbourhoods around seed fraud transactions, per scenario. Generated
+     deterministically by ``scripts/run_eda.py``.</p>
+</header>
+<nav>{"".join(tabs)}</nav>
+{"".join(panels)}
+<script>
+function show(i) {{
+  document.querySelectorAll(".panel").forEach((p, j) =>
+    p.classList.toggle("active", i === j));
+  document.querySelectorAll(".tab").forEach((t, j) =>
+    t.classList.toggle("active", i === j));
+}}
+</script>
+</body>
+</html>
+"""
+    output_path.write_text(html, encoding="utf-8")
+    return output_path
+
+
 def render_scenario_subgraphs(
     dataset_dir: str | Path, output_dir: str | Path, max_nodes: int = 40
 ) -> list[Path]:

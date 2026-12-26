@@ -15,7 +15,7 @@ import argparse
 from pathlib import Path
 
 from graphshield.analysis.profiling import render_markdown, run_eda
-from graphshield.analysis.subgraphs import render_scenario_subgraphs
+from graphshield.analysis.subgraphs import render_explorer_html, render_scenario_subgraphs
 from graphshield.common.logging import configure_logging
 from graphshield.graph.schema import NODE_TYPES, RELATION_TYPES, validate_against_dataset
 
@@ -78,11 +78,13 @@ def main() -> None:
     (analysis_dir / "graph_schema.md").write_text(render_schema_markdown(violations), encoding="utf-8")
 
     svgs = render_scenario_subgraphs(args.dataset, analysis_dir / "subgraphs")
+    explorer = render_explorer_html(svgs, analysis_dir / "subgraph_explorer.html")
 
     print(f"EDA report:      {analysis_dir / 'eda_report.md'}")
     print(f"Schema doc:      {analysis_dir / 'graph_schema.md'}")
     for svg in svgs:
         print(f"Subgraph:        {svg}")
+    print(f"Explorer page:   {explorer}")
     if violations:
         for v in violations:
             print(f"SCHEMA VIOLATION: {v}")
