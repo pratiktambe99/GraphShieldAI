@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700" font-family="Segoe UI, Arial, sans-serif">
+<rect width="900" height="700" fill="#fdfdfd"/>
+<text x="450.0" y="30" text-anchor="middle" font-size="18" font-weight="bold">Fraud subgraph — account_takeover (seeds: TXN_000003490, TXN_000003492, TXN_000003499)</text>
+<line x1="450.0" y1="240.0" x2="450.0" y2="370.0" stroke="#bbb" stroke-width="1.2"/>
+<text x="450.0" y="305.0" font-size="8" fill="#666" text-anchor="middle">INITIATES</text>
+<line x1="450.0" y1="240.0" x2="450.0" y2="370.0" stroke="#bbb" stroke-width="1.2"/>
+<text x="450.0" y="305.0" font-size="8" fill="#666" text-anchor="middle">INITIATES</text>
+<line x1="450.0" y1="240.0" x2="450.0" y2="370.0" stroke="#bbb" stroke-width="1.2"/>
+<text x="450.0" y="305.0" font-size="8" fill="#666" text-anchor="middle">INITIATES</text>
+<circle cx="450.0" cy="240.0" r="11" fill="#2980b9" opacity="0.85"/>
+<text x="450.0" y="262.0" font-size="8" text-anchor="middle" fill="#333">A:0001462</text>
+<circle cx="450.0" cy="120.0" r="9" fill="#27ae60" opacity="0.85"/>
+<text x="450.0" y="140.0" font-size="8" text-anchor="middle" fill="#333">D:001134</text>
+<circle cx="450.0" cy="0.0" r="10" fill="#8e44ad" opacity="0.85"/>
+<text x="450.0" y="21.0" font-size="8" text-anchor="middle" fill="#333">M:000140</text>
+<circle cx="770.4" cy="555.0" r="10" fill="#8e44ad" opacity="0.85"/>
+<text x="770.4" y="576.0" font-size="8" text-anchor="middle" fill="#333">M:000758</text>
+<circle cx="129.6" cy="555.0" r="10" fill="#8e44ad" opacity="0.85"/>
+<text x="129.6" y="576.0" font-size="8" text-anchor="middle" fill="#333">M:001431</text>
+<circle cx="450.0" cy="370.0" r="14" fill="#c0392b" opacity="0.85"/>
+<text x="450.0" y="395.0" font-size="8" text-anchor="middle" fill="#333">T:000003490</text>
+<circle cx="450.0" cy="370.0" r="14" fill="#c0392b" opacity="0.85"/>
+<text x="450.0" y="395.0" font-size="8" text-anchor="middle" fill="#333">T:000003492</text>
+<circle cx="450.0" cy="370.0" r="14" fill="#c0392b" opacity="0.85"/>
+<text x="450.0" y="395.0" font-size="8" text-anchor="middle" fill="#333">T:000003499</text>
+<circle cx="40" cy="660" r="7" fill="#c0392b"/>
+<text x="52" y="664" font-size="11" fill="#333">transaction</text>
+<circle cx="210" cy="660" r="7" fill="#2980b9"/>
+<text x="222" y="664" font-size="11" fill="#333">account</text>
+<circle cx="380" cy="660" r="7" fill="#27ae60"/>
+<text x="392" y="664" font-size="11" fill="#333">device</text>
+<circle cx="550" cy="660" r="7" fill="#8e44ad"/>
+<text x="562" y="664" font-size="11" fill="#333">merchant</text>
+<circle cx="720" cy="660" r="7" fill="#7f8c8d"/>
+<text x="732" y="664" font-size="11" fill="#333">customer</text>
+</svg>
