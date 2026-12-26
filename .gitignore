@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Environments / secrets ---
+.venv/
+.env
+*.pem
+*.key
+
+# --- Data (synthetic or otherwise; only small curated fixtures may be committed) ---
+data/raw/
+data/processed/
+data/splits/
+data/generated/
+
+# --- Model artifacts / reports ---
+artifacts/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+mlruns/
+wandb/
+
+# --- Tooling caches ---
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Infrastructure state (may contain sensitive metadata) ---
+infrastructure/**/terraform.tfstate*
+.terraform/
+*.tfplan
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

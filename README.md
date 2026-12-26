@@ -1,0 +1,71 @@
+# GraphShield AI
+
+Graph-based financial transaction **fraud detection** proof of concept:
+customers, accounts, transactions, devices and merchants are modelled as a
+**heterogeneous temporal graph** and scored with GraphSAGE / R-GCN, fairly
+compared against XGBoost and MLP baselines under **strict temporal leakage
+prevention**.
+
+> **Scope honesty:** experimental PoC on synthetic data. Not a validated
+> banking product; no real-world fraud-prevalence claims.
+
+## Status
+
+| Phase | Milestone | Status |
+|---|---|---|
+| 0 | Repository & environment | **in progress** (this commit) |
+| 1 | Synthetic data generator integration | pending |
+| 2–8 | Graph, features, models, investigation, app | pending |
+| 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
+
+Full roadmap and engineering rules: [`GRAPHSHIELD_PROJECT_CONTEXT.md`](GRAPHSHIELD_PROJECT_CONTEXT.md).
+
+## Quick start (Windows / PowerShell)
+
+```powershell
+# 1. Bootstrap (creates .venv with Python 3.11, installs deps + hooks)
+pwsh -File scripts\bootstrap.ps1
+
+# 2. Activate
+.\.venv\Scripts\Activate.ps1
+
+# 3. Quality checks
+ruff check .
+ruff format --check .
+mypy
+pytest
+```
+
+## Engineering standards
+
+- **CI/CD:** GitHub Actions — lint/types/tests on every PR, integration on
+  `main`, deployment is manual and approval-gated (see
+  [docs/development/lifecycle.md](docs/development/lifecycle.md) and
+  [ADR-0002](docs/architecture/ADR-0002-ci-cd-strategy.md)).
+- **Contribution rules:** [CONTRIBUTING.md](CONTRIBUTING.md) — conventional
+  commits, small PRs, Definition of Done.
+- **Decisions:** Architecture Decision Records in `docs/architecture/`.
+
+## Repository layout
+
+```
+configs/        # generation & model configuration (no hardcoded values in code)
+data/           # raw/processed/splits — ignored by Git
+docs/           # architecture, development lifecycle, future reports
+scripts/        # developer entry points
+src/graphshield/
+    common/     # logging, shared utilities
+    data/       # generator, validator, loader (Phase 1)
+    graph/      # schema, temporal graph construction (Phase 3)
+    features/   # point-in-time feature engineering (Phase 4)
+    models/     # baselines, graphsage, rgcn (Phases 5–6)
+    training/ evaluation/ investigation/ inference/
+tests/          # unit / integration / graph / models / api
+.github/workflows/  # ci.yml, deploy.yml
+```
+
+## Data & security
+
+Synthetic data only. Secrets and datasets never enter Git (`.env.example` is
+the template; `data/` subfolders are ignored). AWS work uses OIDC and
+human-approved, plan-only Terraform.

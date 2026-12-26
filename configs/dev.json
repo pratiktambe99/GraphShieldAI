@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "start_date": "2025-01-01T00:00:00Z",
+  "duration_days": 30,
+  "n_customers": 10000,
+  "n_accounts": 15000,
+  "n_devices": 3000,
+  "n_merchants": 2000,
+  "n_transactions": 100000,
+  "fraud_prevalence": 0.01,
+  "fraud_scenario_weights": {
+    "account_takeover": 0.22,
+    "money_mule": 0.22,
+    "rapid_layering": 0.20,
+    "shared_device": 0.18,
+    "suspicious_merchant": 0.18
+  },
+  "transaction_type_probabilities": {
+    "TRANSFER": 0.55,
+    "PAYMENT": 0.45
+  },
+  "label_delay_hours": 24,
+  "train_end_day": 21,
+  "validation_end_day": 25,
+  "write_parquet_when_available": true
+}
