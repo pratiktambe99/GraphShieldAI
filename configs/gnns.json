@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "k_review": 200,
+  "gnn": {
+    "hidden_dim": 128,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "epochs": 50,
+    "patience": 8
+  },
+  "_comment": "Phase 6 GNN experiment config. Both models (heterogeneous GraphSAGE and R-GCN) share these hyperparameters so the comparison isolates the architecture. Split boundaries come from the generation config (train_end_day / validation_end_day), never from this file."
+}

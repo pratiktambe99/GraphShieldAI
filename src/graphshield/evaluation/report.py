@@ -26,8 +26,10 @@ def render_baseline_report(
     git_commit: str,
     dataset_dir: str,
     config_path: str,
+    title: str = "Baseline Model Report (Phase 5)",
+    extra_sections: str = "",
 ) -> str:
-    """Build the full baseline report.
+    """Build the full evaluation report.
 
     Args:
         results: ``{model_name: {split_name: metrics_bundle}}`` where
@@ -35,12 +37,15 @@ def render_baseline_report(
         git_commit: commit the experiment ran on.
         dataset_dir: dataset location recorded for reproducibility.
         config_path: baseline config file recorded for reproducibility.
+        title: report heading (Phase 5 baselines, Phase 6 GNNs, ...).
+        extra_sections: optional Markdown appended after the scenario table
+            (used for Phase 6 snapshot-strategy and error-analysis notes).
 
     Returns:
         Markdown document text.
     """
     lines: list[str] = []
-    lines.append("# Baseline Model Report (Phase 5)")
+    lines.append(f"# {title}")
     lines.append("")
     lines.append(f"_Generated {datetime.now(UTC).isoformat(timespec='seconds')}_")
     lines.append("")
@@ -115,4 +120,7 @@ def render_baseline_report(
     if not any_scenario:
         lines.append("| _none_ | | | | |")
     lines.append("")
+    if extra_sections.strip():
+        lines.append(extra_sections.strip())
+        lines.append("")
     return "\n".join(lines)
