@@ -1,0 +1,23 @@
+# Pre-commit hooks: same checks CI runs, locally before every commit.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.8
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        additional_dependencies: []
+        files: ^src/
+
+  - repo: local
+    hooks:
+      - id: no-secrets
+        name: block committed secrets (.env)
+        entry: \.env$
+        language: fail
+        files: \.env$
