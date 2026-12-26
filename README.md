@@ -18,7 +18,8 @@ prevention**.
 | 2 | Exploratory analysis & graph schema | **complete** (typed schema contract, 0 integrity violations; EDA report + scenario subgraphs — see [analysis](docs/analysis/)) |
 | 3 | Temporal graph construction | **complete** (PyG `HeteroData`, point-in-time snapshots, leakage + determinism tests; GPU-ready CUDA torch) |
 | 4 | Feature engineering | **complete** (31-feature point-in-time matrix, train-only encoders, leakage-audit + truncation-invariance tests; see [feature dictionary](docs/features/feature_dictionary.md)) |
-| 5–8 | Models, investigation, app | pending |
+| 5 | Baselines | **complete** (rules + XGBoost + MLP, validation-frozen thresholds, test evaluated once; PR-AUC ≈ 0.77–0.78, shared-device blind spot documented — see [report](docs/reports/baselines.md)) |
+| 6–8 | GNNs, investigation, app | pending |
 | 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
 
 Full roadmap and engineering rules: [`GRAPHSHIELD_PROJECT_CONTEXT.md`](GRAPHSHIELD_PROJECT_CONTEXT.md).
@@ -53,6 +54,12 @@ python scripts\build_graph.py --dataset data\generated --config configs\dev.json
 
 # 8. Build the point-in-time feature matrices + feature dictionary (Phase 4)
 python scripts\build_features.py --dataset data\generated --output artifacts
+
+# 9. One-time: install the ML extra (baselines: XGBoost + scikit-learn)
+#    pip install -e ".[ml]"
+
+# 10. Run the baseline experiment (Phase 5)
+python scripts\run_baselines.py --dataset data\generated
 ```
 
 ## Engineering standards

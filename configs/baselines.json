@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "k_review": 200,
+  "rules": {
+    "velocity_cap": 5,
+    "shared_device_cap": 3
+  },
+  "xgboost": {
+    "n_estimators": 600,
+    "max_depth": 6,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "reg_lambda": 1.0,
+    "early_stopping_rounds": 50
+  },
+  "mlp": {
+    "hidden_dims": [64, 32],
+    "dropout": 0.3,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 1024,
+    "max_epochs": 60,
+    "patience": 8
+  }
+}
