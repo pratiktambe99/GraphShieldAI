@@ -45,3 +45,5 @@ infrastructure/**/terraform.tfstate*
 .idea/
 Thumbs.db
 desktop.ini
+# --- Source archives kept out of Git (migrated into repo in Phase 1) ---
+*.zip
