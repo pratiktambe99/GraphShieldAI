@@ -1,0 +1,30 @@
+# CD skeleton — cloud deployment is deliberately MANUAL and approval-gated.
+#
+# Policy (GRAPHSHIELD_PROJECT_CONTEXT.md §13.6, §14.3):
+#   - No paid AWS resource is ever created without explicit human approval.
+#   - Terraform: plan runs automatically on demand; apply requires approval
+#     via the GitHub "production" environment (configure required reviewers).
+#   - Authentication will use GitHub OIDC, never long-lived access keys.
+#
+# This workflow is currently a plan-only stub: the AWS/terraform code arrives
+# in Phase 9+. Do not add `apply` or any provisioning step without the
+# explicit project-owner approval documented in docs/development/lifecycle.md.
+name: Deploy (manual approval)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+  pull-requests: write
+
+jobs:
+  terraform-plan:
+    name: Terraform plan (no apply)
+    runs-on: ubuntu-latest
+    environment: production   # requires manual reviewer approval in GitHub settings
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder
+        run: echo "Terraform arrives in Phase 9. This job is intentionally a no-op until then."
