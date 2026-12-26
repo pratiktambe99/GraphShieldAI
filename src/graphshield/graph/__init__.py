@@ -1,4 +1,9 @@
-"""Graph layer: schema contract now, temporal PyG construction in Phase 3."""
+"""Graph layer: schema contract (Phase 2) and temporal PyG construction (Phase 3).
+
+The builder lives in ``graphshield.graph.builder`` and is imported directly —
+keeping it out of this package ``__init__`` means schema-only consumers never
+pull in torch.
+"""
 
 from graphshield.graph.schema import (
     EDGE_COLUMNS,
