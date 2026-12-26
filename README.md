@@ -13,8 +13,8 @@ prevention**.
 
 | Phase | Milestone | Status |
 |---|---|---|
-| 0 | Repository & environment | **in progress** (this commit) |
-| 1 | Synthetic data generator integration | pending |
+| 0 | Repository & environment | **complete** |
+| 1 | Synthetic data generator integration | **complete** (100k rows, seed 42, reproducible; 30/30 data-quality checks — see [report](docs/data_quality/data_quality_report.md)) |
 | 2–8 | Graph, features, models, investigation, app | pending |
 | 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
 
@@ -34,6 +34,10 @@ ruff check .
 ruff format --check .
 mypy
 pytest
+
+# 4. Generate + validate the synthetic dataset (Phase 1)
+python scripts\generate_data.py --config configs\dev.json --output data\generated
+python scripts\run_data_quality.py --dataset data\generated
 ```
 
 ## Engineering standards

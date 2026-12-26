@@ -1,5 +1,24 @@
 """Data layer: synthetic generation, validation, and loading.
 
-The generator is migrated from the standalone starter package in Phase 1.
-See GRAPHSHIELD_PROJECT_CONTEXT.md §5–§6 for requirements.
+Public API:
+    generate_dataset(config, output_dir) -> summary dict
+    load_config(path) -> config dict
+    validate_dataset(dataset_dir) -> ValidationResult
+
+Ground-truth labels are written to separate label files and must never be
+merged into model feature matrices (project brief §5).
 """
+
+from graphshield.data.config import SCENARIOS, load_config, validate_config
+from graphshield.data.generator import generate_dataset
+from graphshield.data.validator import CheckResult, ValidationResult, validate_dataset
+
+__all__ = [
+    "SCENARIOS",
+    "CheckResult",
+    "ValidationResult",
+    "generate_dataset",
+    "load_config",
+    "validate_config",
+    "validate_dataset",
+]
