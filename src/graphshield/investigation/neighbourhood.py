@@ -31,6 +31,8 @@ class NeighbourRecord:
         hop: BFS distance from the transaction (1 = direct neighbour).
         relation: relation label that connected it to the previous hop.
         observed_at: ISO-8601 UTC edge time, or ``None`` for static relations.
+        parent_type: entity type of the node that reached it (the BFS parent).
+        parent_id: entity id of the BFS parent, enabling edge reconstruction.
     """
 
     node_type: str
@@ -38,6 +40,8 @@ class NeighbourRecord:
     hop: int
     relation: str
     observed_at: str | None
+    parent_type: str
+    parent_id: str
 
     def to_json(self) -> dict[str, object]:
         """JSON-serialisable dict for the alert store."""
@@ -47,6 +51,8 @@ class NeighbourRecord:
             "hop": self.hop,
             "relation": self.relation,
             "observed_at": self.observed_at,
+            "parent_type": self.parent_type,
+            "parent_id": self.parent_id,
         }
 
 
@@ -103,6 +109,8 @@ def retrieve_neighbourhood(
                     hop=hop + 1,
                     relation=rel,
                     observed_at=observed,
+                    parent_type=str(node_type),
+                    parent_id=ctx.node_id(node_type, index),
                 )
             )
             queue.append((ntype, nindex, hop + 1))

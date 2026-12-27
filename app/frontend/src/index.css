@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/* Dark corporate theme baseline. Every number shown in the UI comes from
+   the API — no hardcoded KPI values anywhere (brief §440). */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-slate-950);
+  color: var(--color-slate-200);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin scrollbars for the dense tables */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-slate-700) transparent;
+}

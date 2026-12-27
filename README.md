@@ -21,7 +21,7 @@ prevention**.
 | 5 | Baselines | **complete** (rules + XGBoost + MLP, validation-frozen thresholds, test evaluated once; PR-AUC ≈ 0.77–0.78, shared-device blind spot documented — see [report](docs/reports/baselines.md)) |
 | 6 | GNNs | **complete** (heterogeneous GraphSAGE + R-GCN + device-edge ablation on leakage-safe snapshots; test PR-AUC 0.98 vs 0.94 vs 0.86, shared-device recall 0.73 → 0.08 without device edges — see [report](docs/reports/gnns.md)) |
 | 7 | Investigation layer | **complete** (rule-based evidence with anti-fabrication guarantees, bounded neighbourhoods, ranked paths, frozen-threshold alerts + review workflow; 122 validation alerts, 115 fraud — see [report](docs/reports/investigation.md)) |
-| 8 | App | pending |
+| 8 | App | **complete** (FastAPI scoring/alerts API + React dashboard with investigation workflow; local end-to-end verified) |
 | 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
 
 Full roadmap and engineering rules: [`GRAPHSHIELD_PROJECT_CONTEXT.md`](GRAPHSHIELD_PROJECT_CONTEXT.md).
@@ -68,7 +68,46 @@ python scripts\run_gnns.py --dataset data\generated
 
 # 12. Generate alerts + investigation evidence (Phase 7; reuses Phase 6 model)
 python scripts\run_investigation.py --dataset data\generated
+
+# 13. Start the API server (Phase 8; pre-scores all splits at startup, ~30s)
+uvicorn app.backend.main:app --port 8000
+
+# 14. Start the dashboard in a second terminal (proxies API calls to :8000)
+cd app\frontend
+npm install
+npm run dev
+# open http://localhost:5173
 ```
+
+## Application (Phase 8)
+
+The PoC ships a small end-to-end app: a FastAPI backend that serves the
+trained model, and a React + TypeScript + Tailwind dashboard.
+
+- **API** (`app/backend/`): `GET /health`, `POST /transactions/score`,
+  `GET /transactions/{id}`, `GET /transactions/{id}/graph`, `GET /alerts`,
+  `PUT /alerts/{id}/review`, `GET /models`, `GET /metrics`. Scoring never
+  accepts caller-supplied labels; errors return a clean
+  `{"error", "detail"}` envelope without stack traces or secrets. Interactive
+  docs at `http://localhost:8000/docs`.
+- **Dashboard** (`app/frontend/`): Overview, transaction scoring with grounded
+  evidence cards, graph explorer (bounded point-in-time neighbourhoods),
+  investigation centre with the review workflow
+  (`NEW → IN_REVIEW → CLEARED | CONFIRMED_FRAUD`), and model monitoring.
+  Every value comes from the API — nothing is hardcoded.
+- **Config**: backend paths/behaviour via `GRAPHSHEILD_*` environment
+  variables (see `app/backend/config.py`).
+
+### Running with Docker
+
+```powershell
+docker compose -f docker\docker-compose.yml up --build
+# dashboard: http://localhost:5173 · API: http://localhost:8000
+```
+
+Requires Docker Desktop and the dataset/artifacts already generated on disk
+(they are mounted into the backend container). The images have not been
+exercised in CI.
 
 ## Engineering standards
 
@@ -84,7 +123,11 @@ python scripts\run_investigation.py --dataset data\generated
 
 ```
 configs/        # generation & model configuration (no hardcoded values in code)
+app/
+    backend/    # FastAPI app factory, routes, schemas, alert feed (Phase 8)
+    frontend/   # React + Vite dashboard (Phase 8)
 data/           # raw/processed/splits — ignored by Git
+docker/         # Dockerfiles, nginx config, docker-compose (Phase 8)
 docs/           # architecture, development lifecycle, future reports
 scripts/        # developer entry points
 src/graphshield/

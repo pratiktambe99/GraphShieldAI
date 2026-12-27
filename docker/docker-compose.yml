@@ -1,0 +1,39 @@
+# GraphShield AI — local stack: FastAPI backend + nginx-served dashboard.
+#
+# Requires: Docker Desktop (not exercised in CI; no Docker on the dev box).
+#
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# Then open http://localhost:5173 (dashboard) and http://localhost:8000/docs
+# (API docs). Dataset and artifacts are mounted read-only into the backend;
+# generate them first with `python -m scripts.generate_dataset` and the
+# training pipeline (see README).
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    environment:
+      GRAPHSHEILD_DATASET_DIR: /data/generated
+      GRAPHSHEILD_ARTIFACTS_DIR: /artifacts
+      GRAPHSHEILD_INVESTIGATION_CONFIG: /configs/investigation.json
+      GRAPHSHEILD_GENERATION_CONFIG: /configs/dev.json
+      GRAPHSHEILD_CORS_ORIGINS: http://localhost:5173
+      GRAPHSHEILD_DEVICE: auto
+      GRAPHSHEILD_LOG_LEVEL: INFO
+    volumes:
+      - ./data:/data:ro
+      - ./artifacts:/artifacts
+      - ./configs:/configs:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend

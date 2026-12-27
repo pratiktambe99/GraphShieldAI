@@ -13,6 +13,9 @@ authors = [{ name = "GraphShield AI Maintainers" }]
 dependencies = [
     "numpy>=1.26,<3.0",
     "pandas>=2.1,<4.0",
+    "fastapi>=0.111,<1.0",
+    "uvicorn[standard]>=0.30,<1.0",
+    "httpx>=0.27,<1.0",
 ]
 
 [project.optional-dependencies]
@@ -43,7 +46,7 @@ where = ["src"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-src = ["src", "tests", "scripts"]
+src = ["src", "tests", "scripts", "app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "D"]
@@ -59,7 +62,8 @@ convention = "google"
 python_version = "3.11"
 strict = true
 warn_unreachable = true
-files = ["src", "tests"]
+files = ["src", "tests", "app"]
+mypy_path = ["."]
 
 [[tool.mypy.overrides]]
 module = ["torch_geometric.*", "xgboost.*"]
@@ -67,7 +71,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-ra"
 
 [tool.coverage.run]

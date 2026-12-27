@@ -6,6 +6,10 @@ __pycache__/
 build/
 dist/
 
+# --- Node (frontend) ---
+node_modules/
+.vite/
+
 # --- Environments / secrets ---
 .venv/
 .env
