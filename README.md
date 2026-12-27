@@ -20,7 +20,8 @@ prevention**.
 | 4 | Feature engineering | **complete** (31-feature point-in-time matrix, train-only encoders, leakage-audit + truncation-invariance tests; see [feature dictionary](docs/features/feature_dictionary.md)) |
 | 5 | Baselines | **complete** (rules + XGBoost + MLP, validation-frozen thresholds, test evaluated once; PR-AUC ≈ 0.77–0.78, shared-device blind spot documented — see [report](docs/reports/baselines.md)) |
 | 6 | GNNs | **complete** (heterogeneous GraphSAGE + R-GCN + device-edge ablation on leakage-safe snapshots; test PR-AUC 0.98 vs 0.94 vs 0.86, shared-device recall 0.73 → 0.08 without device edges — see [report](docs/reports/gnns.md)) |
-| 7–8 | Investigation, app | pending |
+| 7 | Investigation layer | **complete** (rule-based evidence with anti-fabrication guarantees, bounded neighbourhoods, ranked paths, frozen-threshold alerts + review workflow; 122 validation alerts, 115 fraud — see [report](docs/reports/investigation.md)) |
+| 8 | App | pending |
 | 9–13 | AWS, MLOps, CI/CD hardening, teardown | pending |
 
 Full roadmap and engineering rules: [`GRAPHSHIELD_PROJECT_CONTEXT.md`](GRAPHSHIELD_PROJECT_CONTEXT.md).
@@ -64,6 +65,9 @@ python scripts\run_baselines.py --dataset data\generated
 
 # 11. Run the GNN comparison (Phase 6; needs the graph extra from step 6)
 python scripts\run_gnns.py --dataset data\generated
+
+# 12. Generate alerts + investigation evidence (Phase 7; reuses Phase 6 model)
+python scripts\run_investigation.py --dataset data\generated
 ```
 
 ## Engineering standards

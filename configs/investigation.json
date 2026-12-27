@@ -1,0 +1,21 @@
+{
+  "_comment": "Phase 7 investigation layer: evidence thresholds, risk bands, neighbourhood bounds. Alerting thresholds are NOT selected here - they were frozen on validation in Phase 6 (artifacts/models/gnn_metrics.json) and are read from there, so this file can never re-tune the operating point.",
+  "seed": 42,
+  "model_name": "gnn_sage",
+  "risk_bands": {
+    "medium_fraction": 0.5
+  },
+  "neighbourhood": {
+    "max_hops": 2,
+    "max_nodes": 40,
+    "max_per_type": 10
+  },
+  "evidence": {
+    "shared_device": { "min_accounts": 3, "severity": 0.9 },
+    "velocity": { "window_hours": 24, "min_transactions": 6, "severity": 0.7 },
+    "amount_spike": { "min_multiplier": 4.0, "min_history_transactions": 3, "severity": 0.6 },
+    "new_device": { "first_seen_days": 2, "severity": 0.5 },
+    "layering_chain": { "window_hours": 48, "min_hops": 2, "severity": 0.8 },
+    "cross_border_high_value": { "min_amount": 50000, "severity": 0.4 }
+  }
+}
